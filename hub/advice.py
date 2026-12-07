@@ -85,7 +85,7 @@ def _hhmm(base, minutes):
 def skeleton(day, routine, weekly):
     """그날 옮길 수 없는 칸(기상·준비·이동·수업·낮잠·알바·잠)을 시간 순서로. routine.json·schedule.json 기준.
 
-    PC 잔소리 훅(이 저장소에는 없음)·폰 푸시(cloud/src/push.js)와 같은 약속을 쓴다.
+    PC 잔소리 훅(hooks/routine-nudge.py)·폰 푸시(cloud/src/push.js)와 같은 약속을 쓴다.
     """
     dow = (day.weekday() + 1) % 7
     nxt = day + timedelta(days=1)

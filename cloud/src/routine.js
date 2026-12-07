@@ -1,6 +1,6 @@
 // 생활 리듬 약속(KV routine)과 주간 고정 일정(KV schedule)으로 '그날 옮길 수 없는 칸'을 계산한다.
 // 폰 푸시(push.js)·허브 챗봇(site/functions/chat.js)이 같이 쓴다. PC 쪽 같은 규칙: hub/advice.py skeleton(),
-// PC 잔소리 훅(이 저장소에는 없음). 셋 중 하나를 고치면 나머지도 맞출 것.
+// hooks/routine-nudge.py(PC 잔소리 훅). 셋 중 하나를 고치면 나머지도 맞출 것.
 //
 // routine.skip   [{date, short, why}]                그날만 빠지는 고정 일정(예: 오늘 동아리 안 감)
 // routine.events [{date, start, end, title, place, go_out, commute_min}]  그날만 있는 일정(약속 등). go_out이면 집에서 나가야 함,
