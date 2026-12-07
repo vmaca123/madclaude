@@ -1,0 +1,4 @@
+# 기본 수집(python -m hub sync)은 표준 라이브러리만 쓴다. 아래는 선택 기능용.
+litellm[proxy]==1.83.4   # Claude 아침 조언·이력서: PII 가드레일 게이트웨이(hub/guard)
+pytest==9.0.3            # tests/test_guard.py
+pillow==12.2.0           # scripts/make_icon.py(아이콘 다시 만들 때만)

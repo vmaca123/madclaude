@@ -1,0 +1,9 @@
+# 대시보드 Pages 프로젝트(mylife-hub). functions/index.js가 수집기가 KV에 만든 화면을 보여 준다.
+# 이 사이트 앞에는 Cloudflare Access가 있다(기본 주소용, *.주소용 앱 두 개).
+name = "mylife-hub"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-09-01"
+
+[[kv_namespaces]]
+binding = "HUB"
+id = "<YOUR_KV_NAMESPACE_ID>"  # cloud/wrangler.toml과 같은 값

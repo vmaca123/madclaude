@@ -1,0 +1,6 @@
+{
+  "note": "PII 가드레일 설정. names: 꼭 가릴 이름, secrets: 꼭 가릴 문자열, allow: 오탐이라 가리지 말 말",
+  "names": ["홍길동", "김철수"],
+  "secrets": ["MY-SECRET-PROJECT-CODE"],
+  "allow": ["카카오뱅크", "평균 80점 이상"]
+}

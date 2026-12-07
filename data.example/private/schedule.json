@@ -1,0 +1,11 @@
+{
+  "updated": "2026-09-01",
+  "note": "실제 주간 일정. 시간표와 다르면 이쪽이 맞다. dow: 0=일 … 6=토. kind: 수업·동아리·알바·온라인",
+  "weekly": [
+    { "dow": 1, "start": "09:00", "end": "10:50", "title": "운영체제", "short": "운영체제", "kind": "수업", "courses": ["운영체제"], "place": "공학관 301" },
+    { "dow": 2, "start": "13:00", "end": "15:50", "title": "웹 보안", "short": "웹보안", "kind": "수업", "courses": ["웹 보안"], "place": "공학관 205" },
+    { "dow": 3, "start": "19:00", "end": "21:00", "title": "보안 동아리 스터디", "short": "동아리", "kind": "동아리", "courses": [], "place": "동아리방" },
+    { "dow": 4, "start": "10:00", "end": "11:50", "title": "네트워크 보안(온라인)", "short": "네트워크", "kind": "온라인", "courses": ["네트워크 보안"], "place": "" },
+    { "dow": 6, "start": "10:00", "end": "16:00", "title": "카페 아르바이트", "short": "알바", "kind": "알바", "courses": [], "place": "" }
+  ]
+}

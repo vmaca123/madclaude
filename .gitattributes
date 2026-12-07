@@ -1,0 +1,4 @@
+# Windows와 GitHub Actions(리눅스)에서 같은 파일이 같은 바이트가 되도록 LF로 통일한다.
+* text=auto eol=lf
+# iCalendar는 표준상 CRLF라서 git이 손대지 않게 한다.
+*.ics -text

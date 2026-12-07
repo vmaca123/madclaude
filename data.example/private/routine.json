@@ -1,0 +1,20 @@
+{
+  "updated": "2026-09-01",
+  "note": "생활 리듬. 아침 조언·폰 푸시·플래너가 이 값을 기준으로 고정 칸을 만든다.",
+  "wake": "08:00",
+  "bed": "00:30",
+  "prep_min": 40,
+  "commute_min": 50,
+  "alba_walk_min": 10,
+  "skip": [ { "date": "2026-09-10", "short": "운영체제", "why": "휴강" } ],
+  "alba_sleep": [],
+  "naps": [ { "dow": 2, "start": "16:00", "end": "16:30", "why": "실습 뒤 짧은 낮잠" } ],
+  "tone": "짧고 다정하게, 해요체",
+  "habits_note": "매일 하기로 한 것. 시간이 모자라면 '최소'만이라도.",
+  "habits": [
+    { "id": "run", "name": "러닝", "min": 30, "when": "저녁", "detail": "3km", "min_version": "1km 걷기" },
+    { "id": "read", "name": "독서", "min": 20, "when": "자기 전", "detail": "기술 서적 10쪽", "min_version": "2쪽" }
+  ],
+  "money_focus": "포트폴리오 정리 → 외주 1건 지원",
+  "events": [ { "date": "2026-09-12", "start": "18:00", "end": "20:00", "title": "스터디 모임", "go_out": true } ]
+}

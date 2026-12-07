@@ -1,0 +1,9 @@
+{
+  "checked": "2026-09-20",
+  "source": "스마트 출석부 앱을 보고 손으로 적음",
+  "rule": "결석 한도 = 총 교시의 1/3, 지각 3회 = 결석 1교시",
+  "courses": [
+    { "course": "운영체제", "total": 45, "absent": 2, "late": 1, "note": "" },
+    { "course": "웹 보안", "total": 45, "absent": 0, "late": 4, "note": "지각 주의" }
+  ]
+}

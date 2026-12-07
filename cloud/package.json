@@ -1,0 +1,9 @@
+{
+  "name": "mylife-hub-cloud",
+  "private": true,
+  "type": "module",
+  "description": "클라우드 수집기(Cloudflare Worker)와 대시보드 Pages 함수",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

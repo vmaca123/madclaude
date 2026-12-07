@@ -1,0 +1,21 @@
+# 허브 전용 LiteLLM 게이트웨이. hub/advice.py가 필요할 때만 127.0.0.1에 띄우고 끝나면 끈다.
+# 허브에서 Claude로 가는 요청은 전부 여기를 지나고, 가드레일 hub-pii가 보내기 전에 가리고 받은 뒤 되돌린다.
+model_list:
+  - model_name: hub-advisor
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_key: os.environ/HUB_CLAUDE_KEY
+
+general_settings:
+  master_key: os.environ/HUB_PROXY_KEY   # 실행마다 advice.py가 새로 만드는 임시 키
+
+guardrails:
+  - guardrail_name: "hub-pii"
+    litellm_params:
+      guardrail: hub_guardrail.HubPIIGuard
+      mode: ["pre_call", "post_call"]
+      default_on: true
+
+litellm_settings:
+  drop_params: false
+  turn_off_message_logging: true   # LiteLLM 자체 로그에 프롬프트·답을 남기지 않는다

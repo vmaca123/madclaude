@@ -1,0 +1,46 @@
+name: school-sync
+
+on:
+  schedule:
+    - cron: "17 * * * *"  # 매시간 17분 (GitHub 사정으로 몇 분 늦을 수 있음)
+  workflow_dispatch:       # Actions 탭에서 손으로 실행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: school-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # 수집한 데이터(과목·과제·공지)를 커밋하므로 비공개 저장소에서만 돈다. 공개 저장소(이 공유본 포함)에서는 건너뛴다.
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 학교 일정·공지·LMS 수집
+        run: python -m hub sync
+        env:
+          CANVAS_TOKEN: ${{ secrets.CANVAS_TOKEN }}
+          CANVAS_ICS_URL: ${{ secrets.CANVAS_ICS_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+      - name: 바뀐 데이터 커밋
+        run: |
+          git config user.name "hub-bot"
+          git config user.email "hub-bot@users.noreply.github.com"
+          git add data digest out
+          if git diff --cached --quiet; then
+            echo "바뀐 내용 없음"
+          else
+            git commit -m "sync: $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            git pull --rebase
+            git push
+          fi

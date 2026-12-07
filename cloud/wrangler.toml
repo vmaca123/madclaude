@@ -1,0 +1,22 @@
+# 클라우드 수집기 Worker. 매시 47분에 돈다(PC 수집 17분과 겹쳐 같은 토큰으로 LMS를 동시에 부르지 않게). 바깥 주소는 꺼 둔다.
+name = "mylife-hub-collector"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+# 47분 = 수집, */5 = 폰 푸시(src/push.js, ntfy). index.js의 PUSH_CRON과 글자까지 같아야 한다.
+crons = ["47 * * * *", "*/5 * * * *", "* * * * *"]
+
+# 폰 알림의 '플래너' 버튼이 여는 대시보드 주소(선택). 비밀값이 아니라 vars로 둔다.
+# [vars]
+# SITE_URL = "https://<프로젝트>.pages.dev"
+
+[observability]
+enabled = true
+
+# `wrangler kv namespace create HUB`로 만든 저장소. 대시보드 Pages(site/wrangler.toml)도 같은 id를 쓴다.
+[[kv_namespaces]]
+binding = "HUB"
+id = "<YOUR_KV_NAMESPACE_ID>"  # wrangler kv namespace create HUB 결과로 바꾼다
