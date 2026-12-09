@@ -117,6 +117,9 @@ def build(calendar, notices, lms, now, problems=()):
                  empty="7일 안에 올라온 공지가 없어요"),
         _section("학사일정 (30일)", events, keep=2),
         "</main>",
+        # Cloudflare Access 로그아웃(다른 이메일로 다시 들어갈 때). cloud/src/render.js의 foot과 같다.
+        '<footer class="meta" style="max-width:720px;margin:0 auto;padding:14px 16px 24px">'
+        '<a href="/cdn-cgi/access/logout">로그아웃</a> · 다른 이메일로 들어가려면 로그아웃 후 다시 열기</footer>',
     ]
     head = [
         "<!doctype html>", '<html lang="ko">', "<head>", '<meta charset="utf-8">',

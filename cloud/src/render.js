@@ -28,6 +28,7 @@ ul{list-style:none;margin:0;padding:0}
 li{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .d{font-weight:700;font-variant-numeric:tabular-nums;margin-right:8px}
 .warn{color:var(--warn)}.meta{color:var(--muted);font-size:13px}
+.foot{max-width:720px;margin:8px auto 0;padding:14px 16px 24px;border-top:1px solid var(--grid);color:var(--muted);font-size:13px}.foot a{color:var(--muted);text-decoration:underline}
 a{color:var(--link);text-decoration:none}
 summary{cursor:pointer;color:var(--muted);font-size:14px;padding:8px 0}
 .conv>summary{color:var(--fg);font-size:15px;padding:0}
@@ -914,7 +915,10 @@ function doc(tab, body, now, refresh) {
     `<span><a href="/chat?from=${encodeURIComponent(tab)}" title="크게 보기">⤢</a><a href="#c" aria-label="닫기">✕</a></span></div>` +
     `<iframe src="/chat?embed=1&amp;from=${encodeURIComponent(tab)}#last" loading="lazy" title="허브 챗봇"></iframe></div>` +
     `<a class="chat-fab" href="#chat" aria-label="허브에게 말하기" title="허브에게 말하기">💬</a>`;
-  return [...head, ...body, fab, "</body>", "</html>"].join("\n") + "\n";
+  // 로그아웃: Cloudflare Access 세션을 끝낸다(모든 Access 앱 공통). 다른 이메일로 다시 들어갈 때 쓴다.
+  // 같은 사이트의 /cdn-cgi/access/logout은 Access가 처리하고 Pages 함수까지 오지 않는다.
+  const foot = tab === "대화" ? "" : '<footer class="foot"><a href="/cdn-cgi/access/logout">로그아웃</a> <span>· 다른 이메일로 들어가려면 로그아웃 후 다시 열기</span></footer>';
+  return [...head, ...body, foot, fab, "</body>", "</html>"].join("\n") + "\n";
 }
 
 // 허브 챗봇 화면(/chat). 자바스크립트 없이 폼으로 보내고, 답이 오면 이 화면으로 돌아온다(대화 기록은 KV chat_log).
